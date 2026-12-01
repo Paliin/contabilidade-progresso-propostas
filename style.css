@@ -1,0 +1,687 @@
+/* Contabilidade Progresso — Interface & Layout Editorial Unificado (Proposta e Contrato) */
+:root {
+  --bg: #eef2f7;
+  --sf: #ffffff;
+  --ink: #142033;
+  --mu: #52637a;
+  --ln: #d3dce8;
+  --ac: #191966;
+  --ac2: #0066cc;
+  --ak: #ffffff;
+  --so: #e4ecf6;
+  --b: #a8703c;
+  --p: #64748b;
+  --o: #b48a1e;
+  --shadow: 0 3px 10px rgba(20, 32, 51, 0.06), 0 1px 3px rgba(20, 32, 51, 0.04);
+  --shadow-hover: 0 6px 16px rgba(25, 25, 102, 0.09);
+  --sans-serif: "Montserrat", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --sans: "Montserrat", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.45 var(--sans);
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+/* Cabeçalho */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  background: var(--sf);
+  border: 1px solid var(--ln);
+  border-left: 5px solid var(--ac);
+  border-radius: 10px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow);
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+
+.logo-box {
+  width: 52px;
+  height: 52px;
+  background: #ffffff;
+  border: 1px solid var(--ln);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.logo-box svg { width: 100%; height: 100%; }
+
+h1, h2, h3 { font-family: var(--sans); margin: 0; }
+h1 { font-size: 22px; color: var(--ac); }
+h2 { font-size: 18px; margin-bottom: 10px; color: var(--ac); }
+.sub { color: var(--mu); margin: 2px 0 0; font-size: 13.5px; }
+
+/* Abas */
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.tabs button {
+  border: 0;
+  background: none;
+  color: var(--mu);
+  font: 600 14px var(--sans);
+  padding: 8px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tabs button:hover { color: var(--ac); }
+.tabs button[aria-selected="true"] {
+  background: var(--ac);
+  color: var(--ak);
+  box-shadow: 0 1px 3px rgba(25, 25, 102, 0.25);
+}
+
+/* Grid e Painéis */
+.grid {
+  display: grid;
+  grid-template-columns: 325px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--sf);
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* Busca CNPJ */
+.cnpj-row {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-sm {
+  font: 600 13px var(--sans);
+  background: var(--ac);
+  color: #ffffff;
+  border: 0;
+  border-radius: 7px;
+  padding: 0 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.btn-sm:hover { background: var(--ac2); }
+.btn-sm:disabled { opacity: 0.6; cursor: wait; }
+
+/* Checkbox de Emissão de Notas */
+.check-box {
+  margin-top: 12px;
+  padding: 9px 10px;
+  background: #f4f7fb;
+  border: 1px solid var(--ln);
+  border-left: 3px solid var(--ac2);
+  border-radius: 7px;
+}
+
+.chk-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--ac);
+}
+
+.chk-label input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ac);
+  flex-shrink: 0;
+}
+
+.check-box .hint {
+  margin: 4px 0 0 24px;
+  font-size: 11.5px;
+}
+
+/* Inputs e Formulários */
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 13px;
+  margin: 10px 0 3px;
+  color: var(--ink);
+}
+
+input, select, textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: #f8fafc;
+  border: 1px solid var(--ln);
+  border-radius: 7px;
+  padding: 8px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--ac2);
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+}
+
+textarea { min-height: 280px; font-size: 13px; }
+.r2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.r2 > div { min-width: 0; }
+
+/* Botões */
+.btn {
+  font: 600 14px var(--sans);
+  background: var(--ac);
+  color: var(--ak);
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  margin: 12px 8px 0 0;
+  box-shadow: 0 2px 5px rgba(25, 25, 102, 0.18);
+  transition: background-color 0.15s ease;
+}
+
+.btn:hover { background: var(--ac2); }
+
+.btn.g {
+  background: #ffffff;
+  color: var(--ac);
+  border: 1px solid var(--ac);
+  box-shadow: none;
+}
+
+.btn.g:hover { background: var(--so); }
+
+/* Cards de Planos */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (max-width: 720px) { .plans { grid-template-columns: 1fr; } }
+
+.plan {
+  background: var(--sf);
+  border: 1px solid var(--ln);
+  border-top: 5px solid var(--c);
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.plan:hover { box-shadow: var(--shadow-hover); transform: translateY(-1px); }
+.plan.off { opacity: 0.5; box-shadow: none; }
+
+.plan h3 {
+  color: var(--c);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tot { font: 700 26px var(--sans); margin: 6px 0; color: var(--ac); }
+.tot small { font: 13px var(--sans); color: var(--mu); }
+.plan table td { padding: 3px 0; font-size: 13px; border-bottom: 1px dotted var(--ln); }
+.plan td.v, td.c { text-align: right; white-space: nowrap; }
+
+.chip {
+  font-size: 12px;
+  font-family: var(--sans);
+  font-weight: 600;
+  background: var(--so);
+  color: var(--ac);
+  border-radius: 20px;
+  padding: 2px 9px;
+}
+
+.foot label { display: inline-block; font-weight: 400; margin: 8px 12px 0 0; cursor: pointer; }
+.foot input { width: auto; accent-color: var(--ac); }
+
+/* Tabelas */
+.tw { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 6px 8px; text-align: left; }
+th { font-size: 13px; border-bottom: 2px solid var(--ln); color: var(--ac); }
+tr.grp td { background: var(--so); font-weight: 700; color: var(--ac); }
+.cfg input { padding: 5px 7px; }
+.hint { color: var(--mu); font-size: 12.5px; margin: 4px 0 6px; }
+.msg { font-size: 13px; color: var(--ac2); font-weight: 600; min-height: 18px; }
+.ctr-preview { white-space: pre-wrap; font: 13.5px/1.55 var(--sans); color: #1e293b; }
+
+/* ==========================================================================
+   DESIGN PROFISSIONAL UNIFICADO DE IMPRESSÃO / PDF (PROPOSTA E CONTRATO)
+   ========================================================================== */
+#print { display: none; }
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+  }
+
+  body > .wrap { display: none !important; }
+
+  #print {
+    display: block !important;
+    color: #1e293b;
+    background: #ffffff;
+    font: 9.5pt/1.48 var(--sans);
+    padding: 0;
+  }
+
+  .doc-sheet {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Cabeçalho Institucional (idêntico na Proposta e no Contrato) */
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #191966;
+    padding-bottom: 11px;
+    margin-bottom: 14px;
+  }
+
+  .doc-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .doc-brand h1 {
+    font-family: var(--sans);
+    font-size: 16.5pt;
+    color: #191966;
+    margin: 0;
+    letter-spacing: 0.2px;
+  }
+
+  .doc-brand p {
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    color: #475569;
+    margin: 2px 0 0;
+  }
+
+  .doc-meta {
+    text-align: right;
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    color: #334155;
+    line-height: 1.5;
+  }
+
+  .doc-tag {
+    display: inline-block;
+    background: #191966;
+    color: #ffffff;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 7.5pt;
+    letter-spacing: 0.6px;
+    padding: 3px 9px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
+
+  /* Caixa do Cliente na Proposta */
+  .doc-client-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f4f7fb;
+    border: 1px solid #d3dce8;
+    border-left: 4px solid #0066cc;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+
+  .doc-client-box small {
+    display: block;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #52637a;
+    letter-spacing: 0.5px;
+  }
+
+  .doc-client-box strong {
+    font-size: 11pt;
+    color: #0f172a;
+  }
+
+  .doc-pills span {
+    display: inline-block;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #191966;
+    font-size: 8pt;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 12px;
+    margin-left: 5px;
+  }
+
+  /* Cards de Planos lado a lado no PDF */
+  .p-grid {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .p-card {
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid #191966;
+    border-radius: 7px;
+    padding: 10px 11px;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+
+  .p-card.rec {
+    background: #f8fafd;
+    border-color: #93c5fd;
+  }
+
+  .p-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .p-tier {
+    font-family: var(--sans);
+    font-size: 12pt;
+    font-weight: 700;
+  }
+
+  .p-badge {
+    background: #191966;
+    color: #ffffff;
+    font-size: 7pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    text-transform: uppercase;
+  }
+
+  .p-price {
+    font-family: var(--sans);
+    font-size: 16pt;
+    font-weight: 700;
+    color: #191966;
+    margin: 4px 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .p-price span {
+    font-family: var(--sans);
+    font-size: 8.5pt;
+    font-weight: 400;
+    color: #64748b;
+  }
+
+  .p-items {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .p-items td {
+    padding: 3px 0;
+    font-size: 8pt;
+    border-bottom: 1px dotted #e2e8f0;
+    color: #334155;
+  }
+
+  .p-items td:last-child {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Tabela de Escopo no PDF */
+  .doc-sec-title {
+    font-family: var(--sans);
+    font-size: 12pt;
+    color: #191966;
+    margin: 14px 0 6px;
+  }
+
+  .doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+
+  .doc-table th {
+    background: #191966;
+    color: #ffffff;
+    padding: 6px 8px;
+    font-weight: 600;
+  }
+
+  .doc-table td {
+    padding: 4.5px 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .doc-table tr.p-grp td {
+    background: #e4ecf6;
+    color: #191966;
+    font-weight: 700;
+    padding: 5px 8px;
+  }
+
+  .doc-table .c {
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .doc-obs {
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    font-size: 8pt;
+    color: #475569;
+    line-height: 1.4;
+  }
+
+  .doc-sign-single {
+    margin-top: 24px;
+    width: 260px;
+    text-align: center;
+    font-size: 9pt;
+    break-inside: avoid;
+  }
+
+  .doc-sign-single strong { display: block; color: #191966; }
+  .doc-sign-single span { color: #64748b; font-size: 8pt; }
+
+  /* ==========================================================================
+     CONTRATO COM IDENTIDADE VISUAL E TIPOGRAFIA IDÊNTICAS À PROPOSTA
+     ========================================================================== */
+  .ctr-doc {
+    font-family: var(--sans);
+    font-size: 9.2pt;
+    line-height: 1.48;
+    color: #1e293b;
+  }
+
+  .ctr-main-title {
+    font-family: var(--sans);
+    text-align: center;
+    font-size: 13pt;
+    color: #191966;
+    letter-spacing: 0.4px;
+    margin: 8px 0 14px;
+    text-transform: uppercase;
+  }
+
+  /* Blocos de Partes no mesmo padrão visual do .doc-client-box da Proposta */
+  .ctr-parte {
+    background: #f4f7fb;
+    border: 1px solid #d3dce8;
+    border-left: 4px solid #0066cc;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 9pt;
+    line-height: 1.45;
+    color: #0f172a;
+    text-align: justify;
+    break-inside: avoid;
+  }
+
+  .ctr-parte strong {
+    color: #191966;
+    font-weight: 700;
+  }
+
+  /* Faixas de Cláusula no mesmo estilo de barra das seções da Proposta */
+  .ctr-clausula {
+    font-family: var(--sans);
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #191966;
+    background: #e4ecf6;
+    border-left: 4px solid #191966;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin: 13px 0 7px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .ctr-subtitulo {
+    font-family: var(--sans);
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #191966;
+    margin: 8px 0 4px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+
+  .ctr-alinea {
+    padding-left: 14px;
+  }
+
+  .ctr-subitem {
+    padding-left: 28px;
+    font-size: 8.8pt;
+    color: #334155;
+  }
+
+  .ctr-p {
+    font-family: var(--sans);
+    font-size: 9.1pt;
+    line-height: 1.48;
+    color: #1e293b;
+    margin: 0 0 6px;
+    text-align: justify;
+  }
+
+  .ctr-signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 28px;
+    break-inside: avoid;
+  }
+
+  .ctr-sig-box {
+    background: #f8fafc;
+    border: 1px solid #d3dce8;
+    border-radius: 6px;
+    padding: 26px 14px 12px;
+    text-align: center;
+    font-family: var(--sans);
+  }
+
+  .sig-role {
+    display: block;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #0066cc;
+    margin-bottom: 2px;
+  }
+
+  .ctr-sig-box strong {
+    display: block;
+    color: #191966;
+    font-size: 9.2pt;
+  }
+
+  .ctr-sig-box span:last-child {
+    display: block;
+    color: #475569;
+    font-size: 8pt;
+    margin-top: 2px;
+  }
+
+  .sign-line {
+    border-top: 1px solid #191966;
+    margin-bottom: 8px;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 13mm 14mm;
+  }
+}

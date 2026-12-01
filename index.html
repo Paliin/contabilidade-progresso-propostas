@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Contabilidade Progresso · Propostas e Contratos</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo-box" aria-hidden="true">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="gTop" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#191966" />
+                  <stop offset="100%" stop-color="#0088ee" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 46 8 A 42 42 0 0 0 14 76 A 36 36 0 0 1 46 42 Z"
+                fill="url(#gTop)"
+              />
+              <path
+                d="M 52 8 L 52 54 A 34 34 0 0 0 82 26 A 42 42 0 0 0 52 8 Z"
+                fill="url(#gTop)"
+              />
+              <path
+                d="M 46 48 A 28 28 0 0 0 22 76 A 26 26 0 0 0 46 92 Z"
+                fill="#1d186b"
+              />
+              <path
+                d="M 84 32 A 38 38 0 0 1 52 62 L 52 92 A 42 42 0 0 0 84 32 Z"
+                fill="#1d186b"
+              />
+            </svg>
+          </div>
+          <div>
+            <h1 id="hNome">CONTABILIDADE PROGRESSO LTDA</h1>
+            <p class="sub">
+              CRC PA 000483/O-1 · CNPJ 12.244.614/0001-06 · Planos, Propostas e
+              Contratos.
+            </p>
+          </div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-t="prop">
+            Montar proposta
+          </button>
+          <button role="tab" aria-selected="false" data-t="ctr">
+            Contrato
+          </button>
+          <button role="tab" aria-selected="false" data-t="cfg">
+            Preços e modelo
+          </button>
+        </div>
+      </header>
+
+      <section id="v-prop">
+        <div class="grid">
+          <aside class="panel">
+            <h2>Dados do cliente</h2>
+            <label for="cnpjBusca">CNPJ (busca automática)</label>
+            <div class="cnpj-row">
+              <input
+                id="cnpjBusca"
+                placeholder="00.000.000/0000-00"
+                maxlength="18"
+              />
+              <button
+                type="button"
+                class="btn-sm"
+                id="btnBuscaCnpj"
+                title="Consultar Receita Federal"
+              >
+                Buscar
+              </button>
+            </div>
+            <p class="hint" id="cnpjStatus">
+              Digite os 14 dígitos para preencher razão social, atividade,
+              regime e contrato.
+            </p>
+
+            <label for="cliente">Cliente (Razão Social)</label
+            ><input id="cliente" placeholder="Razão social" />
+            <label for="ativ">Atividade</label
+            ><select id="ativ">
+              <option value="comercio">Comércio</option>
+              <option value="industria">Indústria</option>
+              <option value="servico">Serviço</option>
+            </select>
+            <label for="reg">Regime tributário</label
+            ><select id="reg">
+              <option value="simples">Simples Nacional</option>
+              <option value="hibrido">
+                Simples híbrido (IBS/CBS por fora)
+              </option>
+              <option value="presumido">Lucro Presumido</option>
+              <option value="real">Lucro Real</option>
+            </select>
+            <label for="fat">Faturamento mensal médio (R$)</label
+            ><input id="fat" type="number" min="0" step="1000" value="40000" />
+            <div class="r2">
+              <div>
+                <label for="vidas">Colaboradores</label
+                ><input id="vidas" type="number" min="0" value="0" />
+              </div>
+              <div>
+                <label for="notas">Notas por mês</label
+                ><input id="notas" type="number" min="0" value="50" />
+              </div>
+            </div>
+            <p class="hint">
+              Colaboradores: funcionários ativos mais sócios com pró-labore.
+            </p>
+            <div class="r2">
+              <div>
+                <label for="adm">Admissões no mês</label
+                ><input id="adm" type="number" min="0" value="0" />
+              </div>
+              <div>
+                <label for="resc">Rescisões no mês</label
+                ><input id="resc" type="number" min="0" value="0" />
+              </div>
+            </div>
+
+            <div class="check-box">
+              <label class="chk-label">
+                <input type="checkbox" id="emiteNotas" />
+                <span
+                  >Contabilidade emitirá notas fiscais pela contratante</span
+                >
+              </label>
+              <p class="hint">
+                Inclui cláusula específica de emissão de NFS-e / NF-e no
+                contrato.
+              </p>
+            </div>
+
+            <button class="btn" id="gerar">Gerar PDF da proposta</button
+            ><button class="btn g" id="irCtr">
+              Proposta aceita: gerar contrato
+            </button>
+            <p class="msg" id="pmsg"></p>
+          </aside>
+          <div>
+            <div class="plans" id="plans"></div>
+            <div class="panel">
+              <h2>O que está incluso</h2>
+              <div class="tw"><table id="scope"></table></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-ctr" hidden>
+        <div class="grid">
+          <aside class="panel">
+            <h2>Dados do contrato</h2>
+            <p class="hint" id="kres"></p>
+            <label for="kpac">Pacote contratado</label
+            ><select id="kpac">
+              <option value="0">Bronze</option>
+              <option value="1">Prata</option>
+              <option value="2">Ouro</option>
+            </select>
+            <label for="kcnpj">CNPJ do cliente</label
+            ><input id="kcnpj" placeholder="00.000.000/0000-00" />
+            <label for="kend">Endereço completo do cliente</label
+            ><input id="kend" placeholder="Rua, nº, Bairro, Cidade/UF, CEP" />
+            <label for="krep">Representante (nome completo)</label
+            ><input id="krep" placeholder="Nome do sócio/administrador" />
+            <div class="r2">
+              <div>
+                <label for="kcargo">Cargo</label
+                ><input id="kcargo" placeholder="Sócio-administrador" />
+              </div>
+              <div>
+                <label for="kcpf">CPF</label
+                ><input id="kcpf" placeholder="000.000.000-00" />
+              </div>
+            </div>
+            <label for="ktel">Telefone / E-mail do cliente</label
+            ><input
+              id="ktel"
+              placeholder="(91) 90000-0000 · email@empresa.com"
+            />
+            <div class="r2">
+              <div>
+                <label for="kini">Início da vigência</label
+                ><input id="kini" type="date" />
+              </div>
+              <div>
+                <label for="kass">Data da assinatura</label
+                ><input id="kass" type="date" />
+              </div>
+            </div>
+            <div class="r2">
+              <div>
+                <label for="kvenc">Dia de vencimento</label
+                ><input id="kvenc" type="number" min="1" max="28" value="10" />
+              </div>
+              <div>
+                <label for="kmanut">Manter valor até</label
+                ><input id="kmanut" type="date" value="2026-12-31" />
+              </div>
+            </div>
+            <div class="check-box">
+              <label class="chk-label">
+                <input type="checkbox" id="kemiteNotas" />
+                <span>Inclui emissão de notas fiscais</span>
+              </label>
+            </div>
+            <button class="btn" id="gctr">Gerar contrato em PDF</button>
+            <p class="msg" id="kmsg"></p>
+          </aside>
+          <div class="panel">
+            <h2>Pré-visualização do contrato</h2>
+            <div id="kprev" class="ctr-preview"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-cfg" hidden class="cfg">
+        <div class="panel">
+          <h2>Dados da Contratada (Contabilidade Progresso)</h2>
+          <p class="hint">
+            Estes dados já vêm pré-carregados com o cadastro oficial da
+            Contabilidade Progresso Ltda.
+          </p>
+          <div class="r2" id="fOff"></div>
+        </div>
+        <div class="panel">
+          <h2>Plano base por atividade e regime (R$ por mês)</h2>
+          <div class="tw"><table id="fBase"></table></div>
+        </div>
+        <div class="panel">
+          <h2>Departamento pessoal e notas</h2>
+          <div class="tw"><table id="fPar"></table></div>
+        </div>
+        <div class="panel">
+          <h2>Adicional por faixa de faturamento</h2>
+          <p class="hint">
+            Vale só a faixa em que o cliente se encaixa. Deixe o limite vazio na
+            última faixa.
+          </p>
+          <div class="tw"><table id="fFx"></table></div>
+        </div>
+        <div class="panel">
+          <h2>Texto jurídico do contrato</h2>
+          <p class="hint">
+            Campos entre chaves duplas são preenchidos automaticamente com os
+            dados do cliente, do escritório e da proposta.
+          </p>
+          <textarea id="fCtr"></textarea>
+        </div>
+        <button class="btn" id="salvar">Salvar neste navegador</button
+        ><button class="btn g" id="exp">Exportar JSON</button
+        ><button class="btn g" id="imp">Importar JSON</button
+        ><button class="btn g" id="rest">Restaurar padrão</button>
+        <input type="file" id="file" accept=".json" hidden />
+        <p class="msg" id="cmsg"></p>
+      </section>
+    </div>
+    <div id="print"></div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])
+        );
+      const brl = (n) =>
+        (Number(n) || 0).toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+        });
+      const TIERS = [
+        { n: "Bronze", c: "var(--b)" },
+        { n: "Prata", c: "var(--p)" },
+        { n: "Ouro", c: "var(--o)" },
+      ];
+      const ATIV = {
+        comercio: "Comércio",
+        industria: "Indústria",
+        servico: "Serviço",
+      };
+      const REG = {
+        simples: "Simples Nacional",
+        hibrido: "Simples híbrido",
+        presumido: "Lucro Presumido",
+        real: "Lucro Real",
+      };
+      const LOGO_SVG = `<svg viewBox="0 0 100 100" width="46" height="46" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pgTop" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#191966"/><stop offset="100%" stop-color="#0088ee"/></linearGradient></defs><path d="M 46 8 A 42 42 0 0 0 14 76 A 36 36 0 0 1 46 42 Z" fill="url(#pgTop)"/><path d="M 52 8 L 52 54 A 34 34 0 0 0 82 26 A 42 42 0 0 0 52 8 Z" fill="url(#gTop)"/><path d="M 46 48 A 28 28 0 0 0 22 76 A 26 26 0 0 0 46 92 Z" fill="#1d186b"/><path d="M 84 32 A 38 38 0 0 1 52 62 L 52 92 A 42 42 0 0 0 84 32 Z" fill="#1d186b"/></svg>`;
+
+      const MODELO_CTR = `## CONTRATO DE PRESTAÇÃO DE SERVIÇOS PROFISSIONAIS
+
+## I - DAS PARTES
+CONTRATANTE: {{CLIENTE}}, com sede na {{ENDERECO}}, inscrita no CNPJ sob nº {{CNPJ}}, neste ato representada pelo seu {{CARGO}}, {{REP}}, CPF nº {{CPF}}, contato {{CONTATO_CLI}}.
+
+CONTRATADA: {{CONTRATADA}}, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº {{CNPJ_CONTRATADA}}, registrada no {{CRC}}, sediada na {{END_CONTRATADA}}, representada neste ato por seu Sócio Administrador, Sr. {{RESP}}, {{QUALIF_RESP}}, residente e domiciliado na {{END_RESP}}.
+
+## II - DO OBJETO DO CONTRATO
+O presente contrato tem como objeto a prestação de serviços recorrentes do Departamento Contábil, Fiscal e Departamento de Pessoal, Plano {{PACOTE}} ({{REGIME}} — Gestão Contábil, Fiscal e Pessoal Completa; Monitoramento de limites e faixas de tributação), conforme a proposta comercial aceita.{{OBJETO_NOTAS}}
+
+## III - DAS OBRIGAÇÕES DA CONTRATADA
+A contratada obriga-se a prestar os serviços inerentes à escrituração e apuração contábil, fiscal e trabalhista no regime de {{REGIME}}, nos prazos e condições descritos abaixo:
+
+A) Obrigações trabalhistas e previdenciárias
+a) Registro de admissão de funcionários, formalização dos contratos de trabalho, assinatura CTPS de forma digital e transmissão das informações ao eSocial, em até setenta e duas horas úteis, mediante o encaminhamento dos arquivos digitais dos documentos do profissional admitido, que deve ser feito até setenta e duas horas úteis antes do início das atividades.
+b) Geração mensal da folha de pagamento dos funcionários, pró-labore dos sócios, além da emissão de declarações e guias de recolhimento de tributos decorrentes, recibos de salário família, guia de recolhimento sindical e demais obrigações trabalhistas e previdenciárias, como o eSocial, com entrega em até quarenta e oito horas antes do vencimento de cada obrigação, mediante o envio dos eventos variáveis até o dia trinta do mês corrente.
+c) Emissão de comunicado e recibo de férias de funcionários e transmissão das informações ao eSocial, em até setenta e duas horas úteis.
+d) Emissão de comunicado de demissão de funcionários, geração da rescisão trabalhista, emissão das guias de recolhimento de tributos decorrentes, preparação de documentos para o seguro desemprego e transmissão das informações ao eSocial, em até setenta e duas horas úteis.
+
+B) Obrigações fiscais e contábeis ({{REGIME}})
+a) Escrituração dos registros fiscais, contábeis e elaboração dos livros obrigatórios, ECF, ECD, declarações e guias de recolhimento dos tributos devidos, com entrega em até quarenta e oito horas antes do vencimento de cada obrigação, mediante o envio dos arquivos digitais dos documentos fisco-contábeis com antecedência mínima de sete dias úteis em relação ao vencimento das obrigações.
+b) Orientação acerca do cumprimento das obrigações acessórias de natureza fiscal, como informar o código de serviço nas NFS-e e CFOP nas NF-e/NFS-e, além do monitoramento constante de limites e faixas de tributação.
+{{CLAUSULA_NOTAS_CONTRATADA}}
+c) Elaboração do demonstrativo e apuração do montante passível de Distribuição de Lucros com isenção de imposto de renda, condicionado à entrega tempestiva e regular de toda a documentação contábil/financeira por parte da CONTRATANTE.
+
+Parágrafo Primeiro - A execução dos serviços fica condicionada à entrega correta e em tempo hábil de todos os arquivos digitais dos documentos e informações descritos nas obrigações da contratante, não cabendo nenhuma responsabilidade à contratada no caso de recebimento intempestivo dos documentos e sendo facultado a ela cobrar honorários adicionais para realizar os serviços depois dos prazos avençados.
+
+Parágrafo Segundo - Os serviços da contratada se limitam às atividades econômicas previstas em contrato, não sendo estendidos para outros segmentos ou empresas sem a realização de um novo diagnóstico e a assinatura de contrato de prestação de serviços.
+
+Parágrafo Terceiro - O presente contrato tem escopo fechado, ou seja, a contratada se compromete a realizar estritamente os serviços que estão descritos em suas obrigações. Outros tipos de serviços, mesmo que correlatos, como a escrituração fiscal/contábil de período anterior à vigência do contrato; regularização de pendências anteriores ao início do contrato; recálculo de guias de recolhimento tributário; emissão de certidões de nada consta anteriores ao contrato; acompanhamento de funcionário em homologação de rescisão contratual; simulação de cálculo de rescisão e férias; constituição, alteração ou extinção de empresa; atendimento e defesa em fiscalizações tributárias ou trabalhistas; renovação de PPRA, PCMSO e PPP; encadernação e registro de livros; declaração de imposto de renda pessoa física dos sócios; e preenchimento de fichas cadastrais e do IBGE não estão contemplados no pacote de serviços, podendo ser cotados à parte junto à contratada.
+
+Parágrafo Quarto - A contratada assumirá a responsabilidade por eventuais multas fiscais decorrentes de imperfeições ou atrasos nos seus serviços, excetuando-se as que forem ocasionadas por motivo de força maior ou caso fortuito, além dos casos de interpretações dúbias da legislação, depois de esgotados os procedimentos de defesa administrativa.
+
+Parágrafo Quinto - A contratada não assumirá a responsabilidade pelas consequências de informações, declarações ou documentos inidôneos ou incompletos que lhe forem apresentados; por omissões da contratante ou de seus prepostos; pelo desrespeito às orientações técnicas prestadas; ou por juros e correção monetária de qualquer natureza.
+
+Parágrafo Sexto - A guarda e organização de todos os documentos trabalhistas, fiscais, contábeis e paralegais é de exclusiva responsabilidade da contratante, mesmo que eventualmente tenham sido remetidas à contratada por meio digital ou físico.
+
+## IV - DAS OBRIGAÇÕES DA CONTRATANTE
+A contratante obriga-se a atender os seguintes requisitos, além dos prazos e observações descritos na cláusula acima e no Código Civil:
+a) Efetuar o pagamento em dia dos honorários ordinários mensais e de serviços extraordinários contratados.
+b) Participar da reunião de ambientação de novos clientes, a ser agendada pela contratada, para conhecer a forma de execução dos serviços e esclarecer dúvidas.
+c) Fazer solicitações à contratada através de e-mail ou pelo canal oficial de atendimento.
+d) Fornecer todas as informações e arquivos eletrônicos dos documentos solicitados para a execução dos serviços, nos prazos ajustados, de forma organizada (extratos bancários e de cartões, movimentação financeira conciliada, eventos de folha até o dia 30, comunicações de férias/admissão/rescisão com 72h úteis de antecedência, XMLs de notas fiscais de entrada e saída até o 5º dia útil do mês subsequente e inventário anual).
+e) Seguir rigorosamente todas as orientações técnicas fornecidas pela contratada, eximindo-se esta das consequências do seu descumprimento.
+{{CLAUSULA_NOTAS_CONTRATANTE}}
+g) Somente efetuar pagamentos mediante a apresentação de documento fiscal idôneo, como nota fiscal ou recibo de pagamento de autônomo com retenções tributárias.
+h) Contratar a realização de PCMSO, PPRA e PPP com empresa especializada e homologada ao eSocial, dentro dos prazos previstos em lei.
+i) Comparecer pessoalmente ou por videoconferência nos atos que dependam do administrador, como para a emissão de certificados digitais.
+j) Providenciar renovação de certificado digital para a empresa no formato A1, para que seja possível cumprir as obrigações acessórias do eSocial, EFD-Reinf e demais obrigações fiscais.
+k) Informar caso tenha ocorrido o recebimento em espécie de valor superior a trinta mil reais até o dia cinco do mês subsequente, para entrega da DME no prazo legal.
+l) Informar caso pretenda prestar ou contratar serviço em município diferente do seu domicílio fiscal, até setenta e duas horas úteis antes da operação, para análise de retenção de ISS e cadastro no CEPOM.
+
+Parágrafo Primeiro - Por se tratar de atividade sujeita às normas de prevenção à lavagem de dinheiro, a contratante declara ter pleno conhecimento das obrigações legais da contratada perante o COAF, autorizando-a a prestar as informações previstas em lei.
+
+Parágrafo Segundo - A contratante, além das empresas do mesmo grupo econômico, compromete-se a não contratar quaisquer funcionários da contratada durante a vigência deste contrato e pelo período de vinte e quatro meses após o seu término, sob pena de multa equivalente ao triplo da última remuneração mensal paga.
+
+## V - DA REMUNERAÇÃO
+{{REMUNERACAO}}
+
+Parágrafo Primeiro - O vencimento da fatura será no dia {{DIA_VENC}} de cada mês subsequente ao mês da prestação de serviços e o pagamento será realizado por boleto bancário ou PIX identificado. A ausência de pagamento até a data de vencimento implicará aplicação de multa de 2% e juros pró-rata de 1% ao mês. Caso constem uma ou mais mensalidades em atraso, a contratada poderá suspender a entrega dos serviços até a quitação integral dos débitos. Caso constem três ou mais mensalidades em atraso, a contratada poderá rescindir o contrato unilateralmente, sem aviso prévio, além de protestar e executar o crédito.
+
+Parágrafo Segundo - Os honorários mensais foram estabelecidos segundo o número de funcionários, de notas fiscais e volume de faturamento apurados. O preço poderá ser revisado pelas partes sempre que a variação da média trimestral for superior a vinte por cento, visando recompor o equilíbrio econômico-financeiro entre as partes, independente do reajuste anual.
+
+Parágrafo Terceiro - Como remuneração ao acréscimo de serviços e encargos próprios do período final de ano, exigidos pela legislação, como a elaboração e geração do 13º salário e encargos adicionais do departamento pessoal, e declarações anuais como DIRF, DEFIS, ECF e ECD, será cobrado o honorário de encerramento de exercício, correspondente ao valor da última mensalidade gerada, na proporção de 1/12 avos por mês de contrato, em duas parcelas iguais, juntamente com as mensalidades que vencem em novembro e dezembro de cada ano.
+
+Parágrafo Quarto - A Contratante se responsabiliza em fornecer à contratada todos os materiais necessários para o atendimento das suas demandas específicas, sendo o valor da remuneração referente apenas à prestação dos serviços. Despesas com autenticações, taxas públicas, registros e emolumentos específicos da empresa poderão ser adiantadas pela contratada e reembolsadas pela contratante mediante apresentação dos comprovantes.
+
+## VI - DOS SERVIÇOS EXTRAORDINÁRIOS
+Os serviços contábeis não especificados nas obrigações da contratada são considerados serviços extraordinários, devendo ser orçados em separado e aprovados previamente pela contratante, tomando como base a tabela referencial de honorários contábeis atualizada do Sindicato dos Contabilistas do Estado do Pará (Sindcontábil-PA).
+
+## VII - DA VIGÊNCIA DO CONTRATO
+O presente contrato tem vigência com início em {{INICIO}} por período indeterminado.
+
+## VIII - DA RESCISÃO DO CONTRATO
+O presente contrato poderá ser rescindido por qualquer das partes, depois de transcorridos seis meses de vigência, através de notificação formal por e-mail à outra parte, com antecedência mínima de sessenta dias, não existindo, nesta hipótese, qualquer incidência de multa.
+
+Parágrafo Primeiro - A denúncia do contrato por qualquer das partes não a desobriga de cumprir seus deveres e exigir os seus direitos durante o período do aviso prévio.
+
+Parágrafo Segundo - A parte que não comunicar por escrito a rescisão ou efetuá-la de maneira sumária, desrespeitando o prazo de aviso prévio, ficará obrigada ao pagamento de multa compensatória no valor equivalente a dois honorários mensais vigentes à época da rescisão.
+
+Parágrafo Terceiro - Encerrado o contrato e quitadas todas as obrigações, a contratada colocará à disposição da contratante, ou a quem ela formalmente indicar, toda a documentação em seu poder, assim como prestará os esclarecimentos necessários à continuidade da prestação de serviços.
+
+Parágrafo Quarto - Ocorrendo a transferência dos serviços para outra empresa contábil, a contratante deverá informar à contratada, por escrito, seu nome, endereço, nome do responsável e número da inscrição junto ao Conselho Regional de Contabilidade, sem o que não será possível à contratada cumprir as formalidades ético-profissionais.
+
+## IX - DO FORO DE ELEIÇÃO
+Os contratantes submeterão eventuais litígios oriundos do presente contrato à Comarca de {{CIDADE}}, com renúncia expressa a todas as demais.
+
+E por estarem certos, justos e contratados, as partes assinam o presente contrato, digitalmente ou manualmente, em duas vias de igual teor e forma.
+
+{{CIDADE}}, {{ASSINATURA}}.`;
+
+      /* Dados oficiais pré-carregados da Contabilidade Progresso Ltda (Alteração Contratual JUCEPA + Contrato) */
+      const PADRAO = {
+        of: {
+          nome: "CONTABILIDADE PROGRESSO LTDA",
+          cnpj: "12.244.614/0001-06",
+          crc: "CRC/PA sob o nº 000483/O-1",
+          end: "Av. Barão do Rio Branco, nº 1817, Ed. Noronha, 2º Andar, Sala 205, Bairro Centro, Castanhal/PA, CEP 68743-050",
+          resp: "José Lindolfo Souza Monteiro",
+          qualifResp:
+            "brasileiro, casado, Contador, portador da identidade nº 2163784 SSP/PA, CPF nº 264.147.592-87",
+          endResp:
+            "Rua Presidente Kennedy, nº 50, Bairro Nova Olinda, Castanhal/PA, CEP 68743-420",
+          email: "contabilidade-progresso@hotmail.com",
+          cidade: "Castanhal-PA",
+          contato: "CRC PA 000483/O-1 · CNPJ 12.244.614/0001-06 · Castanhal/PA",
+          validade: 15,
+          obs: "Valores mensais. O departamento pessoal é cobrado pelo total de vidas do mês; cada admissão e cada rescisão é cobrada no mês em que ocorrer. Serviços societários e regularizações extraordinárias são contratados à parte.",
+        },
+        base: {
+          comercio: {
+            simples: [800, 1200, 1500],
+            hibrido: [800, 1200, 1500],
+            presumido: [800, 1200, 1500],
+            real: [1200, 1500, 2200],
+          },
+          industria: {
+            simples: [800, 1200, 1500],
+            hibrido: [800, 1200, 1500],
+            presumido: [1200, 1500, 2200],
+            real: [1500, 2200, 3000],
+          },
+          servico: {
+            simples: [800, 1200, 1500],
+            hibrido: [800, 1200, 1500],
+            presumido: [800, 1200, 1500],
+            real: [1200, 1500, 2200],
+          },
+        },
+        vida: [30, 30, 30],
+        mov: [30, 30, 30],
+        franquia: [150, 180, 200],
+        nota: [1.5, 1.5, 1],
+        faixas: [
+          { ate: 50000, add: 0 },
+          { ate: 150000, add: 200 },
+          { ate: 400000, add: 350 },
+          { ate: 1000000, add: 800 },
+          { ate: null, add: 1500 },
+        ],
+        ctr: MODELO_CTR,
+      };
+      const KEY = "progresso-propostas-cfg-v4";
+      let CFG = JSON.parse(JSON.stringify(PADRAO));
+      try {
+        const s = localStorage.getItem(KEY);
+        if (s) {
+          const parsed = JSON.parse(s);
+          CFG = Object.assign(JSON.parse(JSON.stringify(PADRAO)), parsed);
+          CFG.of = Object.assign(
+            JSON.parse(JSON.stringify(PADRAO.of)),
+            parsed.of || {}
+          );
+        }
+      } catch (e) {}
+      const st = { rec: 1, inc: [true, true, true] };
+      const Y = "✓",
+        N = "—";
+      const SCOPE = [
+        ["Contábil"],
+        ["Escrituração e conciliação bancária", Y, Y, Y],
+        ["Balanço patrimonial e DRE anuais", Y, Y, Y],
+        ["ECD e ECF, quando obrigatórias", Y, Y, Y],
+        ["Balancete mensal", N, Y, Y],
+        ["Relatório gerencial com indicadores", N, Y, Y],
+        ["Reunião de resultados", N, "Trimestral", "Mensal"],
+        ["Fiscal"],
+        ["Apuração de tributos e emissão de guias", Y, Y, Y],
+        ["Obrigações acessórias do regime", Y, Y, Y],
+        ["Planejamento tributário anual", N, Y, Y],
+        ["Revisão tributária contínua", N, N, Y],
+        ["Departamento pessoal"],
+        ["Folha, encargos e eSocial", Y, Y, Y],
+        ["Férias, 13º salário, admissões e rescisões", Y, Y, Y],
+        ["Relatório de custo de pessoal", N, Y, Y],
+        ["Atendimento"],
+        [
+          "Prazo de resposta",
+          "Até 48h úteis",
+          "Até 24h",
+          "Prioritário, mesmo dia",
+        ],
+        ["Contato dedicado", N, N, Y],
+      ];
+
+      /* Sincronização do checkbox de emissão de notas fiscais */
+      $("emiteNotas").onchange = () => {
+        $("kemiteNotas").checked = $("emiteNotas").checked;
+        render();
+      };
+      $("kemiteNotas").onchange = () => {
+        $("emiteNotas").checked = $("kemiteNotas").checked;
+        render();
+      };
+
+      /* Consulta CNPJ na BrasilAPI (dados públicos da Receita Federal) */
+      function maskCnpj(v) {
+        return v
+          .replace(/\D/g, "")
+          .slice(0, 14)
+          .replace(/^(\d{2})(\d)/, "$1.$2")
+          .replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3")
+          .replace(/\.(\d{3})(\d)/, ".$1/$2")
+          .replace(/(\d{4})(\d)/, "$1-$2");
+      }
+      function cap(str) {
+        return String(str || "")
+          .toLowerCase()
+          .replace(/(?:^|\s)\S/g, (a) => a.toUpperCase())
+          .replace(/(De|Da|Do|Das|Dos|E|Em)/g, (m) => m.toLowerCase());
+      }
+      async function consultarCNPJ() {
+        const raw = $("cnpjBusca").value.replace(/\D/g, "");
+        const stEl = $("cnpjStatus");
+        if (raw.length !== 14) {
+          stEl.textContent = "Informe os 14 dígitos do CNPJ.";
+          stEl.style.color = "#b91c1c";
+          return;
+        }
+        stEl.textContent = "Consultando base da Receita Federal...";
+        stEl.style.color = "var(--ac2)";
+        $("btnBuscaCnpj").disabled = true;
+        try {
+          const res = await fetch(
+            `https://brasilapi.com.br/api/cnpj/v1/${raw}`
+          );
+          if (!res.ok) throw new Error("CNPJ não encontrado");
+          const d = await res.json();
+          $("cliente").value = (
+            d.razao_social ||
+            d.nome_fantasia ||
+            ""
+          ).toUpperCase();
+          $("kcnpj").value = maskCnpj(raw);
+          const endParts = [
+            [d.descricao_tipo_de_logradouro, d.logradouro]
+              .filter(Boolean)
+              .join(" "),
+            d.numero ? `nº ${d.numero}` : "S/N",
+            d.complemento,
+            d.bairro ? `Bairro ${d.bairro}` : "",
+            d.municipio && d.uf ? `Cidade ${cap(d.municipio)}-${d.uf}` : "",
+            d.cep
+              ? `CEP ${String(d.cep).replace(/^(\d{5})(\d{3})$/, "$1-$2")}`
+              : "",
+          ].filter(Boolean);
+          $("kend").value = cap(endParts.join(", "));
+          const contatos = [];
+          if (d.ddd_telefone_1) {
+            const tel = String(d.ddd_telefone_1).replace(/\D/g, "");
+            if (tel.length >= 10)
+              contatos.push(
+                `(${tel.slice(0, 2)}) ${tel.slice(2, 6)}-${tel.slice(6)}`
+              );
+          }
+          if (d.email) contatos.push(String(d.email).toLowerCase());
+          if (contatos.length) $("ktel").value = contatos.join(" · ");
+
+          if (d.qsa && d.qsa.length > 0) {
+            const adm =
+              d.qsa.find((s) =>
+                /administrador|titular|presidente|diretor/i.test(
+                  s.qualificacao_socio || ""
+                )
+              ) || d.qsa[0];
+            $("krep").value = cap(adm.nome_socio || "");
+            $("kcargo").value = cap(
+              (adm.qualificacao_socio || "Sócio-administrador").replace(
+                /^\d+\s*-\s*/,
+                ""
+              )
+            );
+          }
+          const cnae = String(d.cnae_fiscal || "").padStart(7, "0");
+          const div = Number(cnae.slice(0, 2));
+          if (div >= 5 && div <= 33) $("ativ").value = "industria";
+          else if (div >= 45 && div <= 47) $("ativ").value = "comercio";
+          else $("ativ").value = "servico";
+          if (d.opcao_pelo_simples === true) $("reg").value = "simples";
+          else if ($("reg").value === "simples") $("reg").value = "presumido";
+          const sit = d.descricao_situacao_cadastral || "";
+          stEl.textContent = `Dados carregados (${sit}).`;
+          stEl.style.color = "#15803d";
+          render();
+        } catch (err) {
+          stEl.textContent =
+            "Não foi possível localizar o CNPJ na Receita. Preencha manualmente.";
+          stEl.style.color = "#b91c1c";
+        } finally {
+          $("btnBuscaCnpj").disabled = false;
+        }
+      }
+      $("cnpjBusca").addEventListener("input", (e) => {
+        e.target.value = maskCnpj(e.target.value);
+        if (e.target.value.replace(/\D/g, "").length === 14) consultarCNPJ();
+      });
+      $("btnBuscaCnpj").onclick = consultarCNPJ;
+
+      const num = (id) => Math.max(0, Number($(id).value) || 0);
+      function calc(t) {
+        const fat = num("fat"),
+          vidas = num("vidas"),
+          mov = num("adm") + num("resc"),
+          notas = num("notas");
+        let fx = 0;
+        for (const f of CFG.faixas) {
+          if (f.ate === null || f.ate === "" || fat <= Number(f.ate)) {
+            fx = Number(f.add) || 0;
+            break;
+          }
+        }
+        const L = [
+          [
+            "Plano base (contábil e fiscal)",
+            CFG.base[$("ativ").value][$("reg").value][t],
+          ],
+          ["Adicional por faixa de faturamento", fx],
+          [
+            "Notas acima da franquia (" + CFG.franquia[t] + "/mês)",
+            Math.max(0, notas - CFG.franquia[t]) * CFG.nota[t],
+          ],
+          [
+            "Dep. pessoal: " +
+              vidas +
+              (vidas === 1 ? " colaborador" : " colaboradores") +
+              " × " +
+              brl(CFG.vida[t]),
+            vidas * CFG.vida[t],
+          ],
+          [
+            "Dep. pessoal: " +
+              mov +
+              (mov === 1 ? " admissão ou rescisão" : " admissões e rescisões"),
+            mov * CFG.mov[t],
+          ],
+        ];
+        return { L, total: L.reduce((a, l) => a + (Number(l[1]) || 0), 0) };
+      }
+      function render() {
+        $("hNome").textContent = CFG.of.nome;
+        document.title = CFG.of.nome + " · Propostas e Contratos";
+        $("plans").innerHTML = TIERS.map((t, i) => {
+          const c = calc(i);
+          return `<article class="plan ${st.inc[i] ? "" : "off"}" style="--c:${
+            t.c
+          }">
+  <h3><span>${t.n}</span>${
+            st.rec === i ? '<span class="chip">Recomendado</span>' : ""
+          }</h3>
+  <div class="tot">${brl(c.total)} <small>por mês</small></div>
+  <table>${c.L.map(
+    (l) => `<tr><td>${esc(l[0])}</td><td class="v">${brl(l[1])}</td></tr>`
+  ).join("")}</table>
+  <div class="foot"><label><input type="radio" name="rec" data-i="${i}" ${
+            st.rec === i ? "checked" : ""
+          }> Recomendar</label><label><input type="checkbox" data-inc="${i}" ${
+            st.inc[i] ? "checked" : ""
+          }> Mostrar no PDF</label></div></article>`;
+        }).join("");
+        $("plans")
+          .querySelectorAll("[name=rec]")
+          .forEach(
+            (r) =>
+              (r.onchange = () => {
+                st.rec = +r.dataset.i;
+                st.inc[st.rec] = true;
+                render();
+              })
+          );
+        $("plans")
+          .querySelectorAll("[data-inc]")
+          .forEach(
+            (r) =>
+              (r.onchange = () => {
+                st.inc[+r.dataset.inc] = r.checked;
+                render();
+              })
+          );
+        const extraScope = $("emiteNotas").checked
+          ? [
+              ["Emissão de documentos fiscais"],
+              ["Emissão de NFS-e / NF-e pela Contabilidade", Y, Y, Y],
+            ]
+          : [];
+        $("scope").innerHTML =
+          "<thead><tr><th>Serviço</th>" +
+          TIERS.map((t) => `<th class="c">${t.n}</th>`).join("") +
+          "</tr></thead><tbody>" +
+          scopeHtml(extraScope) +
+          "</tbody>";
+        prevCtr();
+      }
+      function scopeHtml(extra = []) {
+        return [...SCOPE, ...extra]
+          .map((r) =>
+            r.length === 1
+              ? `<tr class="grp"><td colspan="4">${r[0]}</td></tr>`
+              : `<tr><td>${esc(r[0])}</td>${r
+                  .slice(1)
+                  .map((v) => `<td class="c">${esc(v)}</td>`)
+                  .join("")}</tr>`
+          )
+          .join("");
+      }
+      function imprimir(html, m) {
+        $("print").innerHTML = html;
+        try {
+          window.print();
+        } catch (e) {
+          m.textContent =
+            "Não foi possível abrir a impressão aqui. Abra a página em uma aba própria e tente de novo.";
+        }
+      }
+      $("gerar").onclick = () => {
+        const cli = $("cliente").value.trim();
+        if (!cli) {
+          $("pmsg").textContent = "Informe o nome do cliente.";
+          return;
+        }
+        $("pmsg").textContent = "Na janela que abrir, escolha Salvar como PDF.";
+        const idx = [0, 1, 2].filter((i) => st.inc[i]);
+        const hoje = new Date();
+        const val = new Date(
+          hoje.getTime() + (Number(CFG.of.validade) || 15) * 864e5
+        );
+        const f = (d) => d.toLocaleDateString("pt-BR");
+        const cnpjCli = $("kcnpj").value.trim();
+        const tierHex = ["#a8703c", "#64748b", "#b48a1e"];
+        const cols = idx
+          .map((i) => {
+            const c = calc(i);
+            const rec = st.rec === i;
+            return `<div class="p-card ${
+              rec ? "rec" : ""
+            }" style="border-top-color:${tierHex[i]}">
+   <div class="p-card-head">
+    <span class="p-tier" style="color:${tierHex[i]}">${TIERS[i].n}</span>
+    ${rec ? '<span class="p-badge">Recomendado</span>' : ""}
+   </div>
+   <div class="p-price">${brl(c.total)}<span>/mês</span></div>
+   <table class="p-items">${c.L.map(
+     (l) => `<tr><td>${esc(l[0])}</td><td>${brl(l[1])}</td></tr>`
+   ).join("")}</table>
+  </div>`;
+          })
+          .join("");
+        const extraScope = $("emiteNotas").checked
+          ? [
+              ["Emissão de documentos fiscais"],
+              ["Emissão de NFS-e / NF-e pela Contabilidade", Y, Y, Y],
+            ]
+          : [];
+        const sc = [...SCOPE, ...extraScope]
+          .map((r) =>
+            r.length === 1
+              ? `<tr class="p-grp"><td colspan="${idx.length + 1}">${
+                  r[0]
+                }</td></tr>`
+              : `<tr><td>${esc(r[0])}</td>${idx
+                  .map((i) => `<td class="c">${esc(r[i + 1])}</td>`)
+                  .join("")}</tr>`
+          )
+          .join("");
+
+        imprimir(
+          `
+  <div class="doc-sheet">
+   <div class="doc-header">
+    <div class="doc-brand">
+     ${LOGO_SVG}
+     <div>
+      <h1>${esc(CFG.of.nome)}</h1>
+      <p>${esc(CFG.of.contato)}</p>
+     </div>
+    </div>
+    <div class="doc-meta">
+     <span class="doc-tag">PROPOSTA COMERCIAL</span>
+     <div>Emissão: <strong>${f(hoje)}</strong></div>
+     <div>Validade: <strong>${f(val)}</strong></div>
+    </div>
+   </div>
+
+   <div class="doc-client-box">
+    <div><small>PROPOSTA PREPARADA PARA</small><strong>${esc(cli)}</strong>${
+            cnpjCli ? ` · CNPJ ${esc(cnpjCli)}` : ""
+          }</div>
+    <div class="doc-pills">
+     <span>${ATIV[$("ativ").value]}</span>
+     <span>${REG[$("reg").value]}</span>
+     ${$("emiteNotas").checked ? "<span>Com emissão de notas</span>" : ""}
+    </div>
+   </div>
+
+   <div class="p-grid" style="grid-template-columns:repeat(${
+     idx.length
+   },1fr)">${cols}</div>
+
+   <h3 class="doc-sec-title">Escopo dos Serviços Inclusos</h3>
+   <table class="doc-table">
+    <thead><tr><th>Descrição do Serviço</th>${idx
+      .map((i) => `<th class="c">${TIERS[i].n}</th>`)
+      .join("")}</tr></thead>
+    <tbody>${sc}</tbody>
+   </table>
+
+   <div class="doc-obs">${esc(CFG.of.obs)}</div>
+
+   <div class="doc-sign-single">
+    <div class="sign-line"></div>
+    <strong>${esc(CFG.of.resp)}</strong>
+    <span>${esc(CFG.of.nome)} · CNPJ ${esc(CFG.of.cnpj)}</span>
+   </div>
+  </div>`,
+          $("pmsg")
+        );
+      };
+
+      /* contrato */
+      function ext(n) {
+        const u = [
+            "",
+            "um",
+            "dois",
+            "três",
+            "quatro",
+            "cinco",
+            "seis",
+            "sete",
+            "oito",
+            "nove",
+            "dez",
+            "onze",
+            "doze",
+            "treze",
+            "quatorze",
+            "quinze",
+            "dezesseis",
+            "dezessete",
+            "dezoito",
+            "dezenove",
+          ],
+          d = [
+            "",
+            "",
+            "vinte",
+            "trinta",
+            "quarenta",
+            "cinquenta",
+            "sessenta",
+            "setenta",
+            "oitenta",
+            "noventa",
+          ],
+          c = [
+            "",
+            "cento",
+            "duzentos",
+            "trezentos",
+            "quatrocentos",
+            "quinhentos",
+            "seiscentos",
+            "setecentos",
+            "oitocentos",
+            "novecentos",
+          ];
+        const t = (x) =>
+          x === 100
+            ? "cem"
+            : [
+                c[(x / 100) | 0],
+                x % 100 < 20
+                  ? u[x % 100]
+                  : d[((x % 100) / 10) | 0] + (x % 10 ? " e " + u[x % 10] : ""),
+              ]
+                .filter(Boolean)
+                .join(" e ");
+        const tot = Math.round(n * 100),
+          r = Math.floor(tot / 100),
+          ce = tot % 100,
+          m = (r / 1000) | 0,
+          rs = r % 1000,
+          p = [];
+        if (m) p.push(m === 1 ? "mil" : t(m) + " mil");
+        if (rs) p.push(t(rs));
+        let w = p.join(rs && (rs < 100 || rs % 100 === 0) ? " e " : " ");
+        if (!r) w = "zero";
+        w += r === 1 ? " real" : " reais";
+        return (
+          w + (ce ? " e " + t(ce) + (ce === 1 ? " centavo" : " centavos") : "")
+        );
+      }
+      const dBR = (iso) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+        return m ? `${m[3]}/${m[2]}/${m[1]}` : "____/____/______";
+      };
+      const MES = [
+        "janeiro",
+        "fevereiro",
+        "março",
+        "abril",
+        "maio",
+        "junho",
+        "julho",
+        "agosto",
+        "setembro",
+        "outubro",
+        "novembro",
+        "dezembro",
+      ];
+      const dExt = (iso) => {
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+        return m
+          ? `${+m[3]} de ${MES[+m[2] - 1]} de ${m[1]}`
+          : "____ de ____________ de ______";
+      };
+      function remun() {
+        const t = +$("kpac").value,
+          c = calc(t);
+        const regNome = REG[$("reg").value];
+        const manut = $("kmanut").value
+          ? ` sendo este valor mantido até a data de ${dBR(
+              $("kmanut").value
+            )}. Após este período, o valor será reajustado todo mês de janeiro, de acordo com livre negociação entre as partes, não podendo o reajuste ser inferior à variação do índice oficial de inflação do período.`
+          : " sendo reajustado anualmente todo mês de janeiro.";
+        const comp = c.L.filter((l) => l[1] > 0)
+          .map((l) => l[0] + ": " + brl(l[1]))
+          .join("; ");
+        return `O valor para a execução dos serviços descritos acima está conforme proposta anexa, para o Plano ${
+          TIERS[t].n
+        } (${regNome}). O valor do contrato será de ${brl(c.total)} (${ext(
+          c.total
+        )}) mensais (${comp}),${manut} Os valores variáveis de departamento pessoal e de notas acompanham o movimento de cada mês: ${brl(
+          CFG.vida[t]
+        )} por colaborador, ${brl(CFG.mov[t])} por admissão ou rescisão e ${brl(
+          CFG.nota[t]
+        )} por nota fiscal acima da franquia de ${
+          CFG.franquia[t]
+        } notas por mês.`;
+      }
+      function ctrTexto() {
+        const b = "____________________",
+          g = (id) => $(id).value.trim() || b;
+        const emite = $("kemiteNotas").checked;
+        const objNotas = emite
+          ? " Inclui-se expressamente no objeto contratual a operacionalização e emissão de Notas Fiscais de Serviços Eletrônicas (NFS-e) e/ou Notas Fiscais Eletrônicas (NF-e) em nome da CONTRATANTE, mediante procuração eletrônica ou certificado digital A1 válido."
+          : " Não está incluída no objeto contratual a emissão operacional de notas fiscais (NF-e/NFS-e), incumbindo exclusivamente à CONTRATANTE emitir seus próprios documentos fiscais no ato da operação.";
+        const clContratadaNotas = emite
+          ? "c) Emitir as Notas Fiscais Eletrônicas (NFS-e / NF-e) solicitadas pela CONTRATANTE dentro do horário comercial e em até 24 (vinte e quatro) horas úteis após o envio completo dos dados da operação (tomador/destinatário, discriminação detalhada do serviço ou mercadoria, valores e retenções aplicáveis), utilizando o certificado digital A1 ou acesso autorizado pela CONTRATANTE, até o limite da franquia mensal contratada."
+          : "";
+        const clContratanteNotas = emite
+          ? "f) Solicitar formalmente por escrito (e-mail ou canal oficial), com antecedência mínima de vinte e quatro horas úteis, a emissão de cada nota fiscal, informando todos os dados cadastrais, fiscais e financeiros corretos da operação, responsabilizando-se integralmente pela veracidade e licitude das operações faturadas."
+          : "f) Emitir diretamente suas notas fiscais ou conhecimentos de transporte para os serviços prestados e vendas realizadas, no momento da operação/entrega ao cliente, independentemente da forma ou data de recebimento, enviando os respectivos arquivos XML à CONTRATADA.";
+
+        const V = {
+          CONTRATADA: CFG.of.nome,
+          CNPJ_CONTRATADA: CFG.of.cnpj,
+          CRC: CFG.of.crc,
+          END_CONTRATADA: CFG.of.end,
+          RESP: CFG.of.resp,
+          QUALIF_RESP: CFG.of.qualifResp,
+          END_RESP: CFG.of.endResp,
+          CIDADE: CFG.of.cidade,
+          CLIENTE: $("cliente").value.trim() || b,
+          CNPJ: g("kcnpj"),
+          ENDERECO: g("kend"),
+          REP: g("krep"),
+          CARGO: g("kcargo"),
+          CPF: g("kcpf"),
+          CONTATO_CLI: g("ktel"),
+          PACOTE: TIERS[+$("kpac").value].n,
+          REGIME: REG[$("reg").value],
+          OBJETO_NOTAS: objNotas,
+          CLAUSULA_NOTAS_CONTRATADA: clContratadaNotas,
+          CLAUSULA_NOTAS_CONTRATANTE: clContratanteNotas,
+          DIA_VENC: $("kvenc").value || "10",
+          REMUNERACAO: remun(),
+          INICIO: dBR($("kini").value),
+          ASSINATURA: dExt($("kass").value),
+        };
+        return CFG.ctr.replace(/\{\{(\w+)\}\}/g, (_, k) => V[k] ?? "");
+      }
+      function prevCtr() {
+        $("kres").textContent = $("cliente").value.trim()
+          ? "Cliente: " + $("cliente").value.trim()
+          : "Informe o cliente na aba Montar proposta.";
+        $("kprev").textContent = ctrTexto();
+      }
+      $("irCtr").onclick = () => {
+        $("kpac").value = st.rec;
+        tab("ctr");
+      };
+      [
+        "kpac",
+        "kcnpj",
+        "kend",
+        "krep",
+        "kcargo",
+        "kcpf",
+        "ktel",
+        "kini",
+        "kass",
+        "kvenc",
+        "kmanut",
+      ].forEach((id) => ($(id).oninput = prevCtr));
+      $("gctr").onclick = () => {
+        if (!$("cliente").value.trim()) {
+          $("kmsg").textContent =
+            "Informe o nome do cliente na aba Montar proposta.";
+          return;
+        }
+        try {
+          const lines = ctrTexto().split(String.fromCharCode(10));
+          const bodyHtml = lines
+            .map((l) => {
+              if (l.startsWith("## CONTRATO")) return "";
+              if (l.startsWith("## "))
+                return `<h3 class="ctr-clausula">${esc(l.slice(3))}</h3>`;
+              if (l.startsWith("CONTRATANTE:") || l.startsWith("CONTRATADA:")) {
+                const idxSep = l.indexOf(":");
+                const rotulo = l.slice(0, idxSep);
+                const resto = l.slice(idxSep + 1);
+                return `<div class="ctr-parte"><strong>${esc(
+                  rotulo
+                )}:</strong>${esc(resto)}</div>`;
+              }
+              if (/^[A-Z]\)\s/.test(l)) {
+                return `<div class="ctr-subtitulo">${esc(l)}</div>`;
+              }
+              if (/^\d+\.\s/.test(l)) {
+                return `<p class="ctr-p ctr-subitem">${esc(l)}</p>`;
+              }
+              if (/^[a-z]\)\s/.test(l)) {
+                return `<p class="ctr-p ctr-alinea">${esc(l)}</p>`;
+              }
+              return l.trim() ? `<p class="ctr-p">${esc(l)}</p>` : "";
+            })
+            .join("");
+
+          imprimir(
+            `
+  <div class="doc-sheet ctr-doc">
+   <div class="doc-header">
+    <div class="doc-brand">
+     ${LOGO_SVG}
+     <div>
+      <h1>${esc(CFG.of.nome)}</h1>
+      <p>${esc(CFG.of.contato)}</p>
+     </div>
+    </div>
+    <div class="doc-meta">
+     <span class="doc-tag">INSTRUMENTO CONTRATUAL</span>
+     <div>Plano: <strong>${TIERS[+$("kpac").value].n} · ${
+              REG[$("reg").value]
+            }</strong></div>
+     <div>Vigência: <strong>${dBR($("kini").value)}</strong></div>
+    </div>
+   </div>
+
+   <h2 class="ctr-main-title">CONTRATO DE PRESTAÇÃO DE SERVIÇOS PROFISSIONAIS</h2>
+   ${bodyHtml}
+
+   <div class="ctr-signatures">
+    <div class="ctr-sig-box">
+     <div class="sign-line"></div>
+     <span class="sig-role">CONTRATADA</span>
+     <strong>${esc(CFG.of.nome)}</strong>
+     <span>${esc(CFG.of.resp)} · CNPJ ${esc(CFG.of.cnpj)}</span>
+    </div>
+    <div class="ctr-sig-box">
+     <div class="sign-line"></div>
+     <span class="sig-role">CONTRATANTE</span>
+     <strong>${esc($("cliente").value.trim())}</strong>
+     <span>${esc($("krep").value.trim() || "Representante Legal")} · CNPJ ${esc(
+              $("kcnpj").value.trim() || "________________"
+            )}</span>
+    </div>
+   </div>
+  </div>`,
+            $("kmsg")
+          );
+          $("kmsg").textContent =
+            "Na janela que abrir, escolha Salvar como PDF.";
+        } catch (err) {
+          $("kmsg").textContent = "Erro ao montar contrato: " + err.message;
+        }
+      };
+
+      /* config */
+      function setP(o, path, v) {
+        const k = path.split(".");
+        let x = o;
+        for (let i = 0; i < k.length - 1; i++) x = x[k[i]];
+        x[k[k.length - 1]] = v;
+      }
+      function inp(path, val, type) {
+        return `<input data-p="${path}" type="${
+          type || "number"
+        }" step="any" value="${esc(val ?? "")}">`;
+      }
+      function buildCfg() {
+        const camposOf = [
+          ["nome", "Razão Social da Contratada"],
+          ["cnpj", "CNPJ da Contratada"],
+          ["crc", "Registro CRC"],
+          ["cidade", "Cidade e foro"],
+          ["resp", "Sócio Administrador"],
+          ["email", "E-mail institucional"],
+          ["validade", "Validade da proposta (dias)"],
+          ["contato", "Linha de contato no cabeçalho"],
+        ];
+        $("fOff").innerHTML =
+          camposOf
+            .map(
+              ([k, l]) =>
+                `<div><label>${l}</label>${inp(
+                  "of." + k,
+                  CFG.of[k],
+                  k === "validade" ? "number" : "text"
+                )}</div>`
+            )
+            .join("") +
+          `<div style="grid-column:1/-1"><label>Endereço completo da sede (Contratada)</label>${inp(
+            "of.end",
+            CFG.of.end,
+            "text"
+          )}</div>` +
+          `<div style="grid-column:1/-1"><label>Qualificação do Sócio Administrador (RG, CPF, estado civil)</label>${inp(
+            "of.qualifResp",
+            CFG.of.qualifResp,
+            "text"
+          )}</div>` +
+          `<div style="grid-column:1/-1"><label>Endereço do Sócio Administrador</label>${inp(
+            "of.endResp",
+            CFG.of.endResp,
+            "text"
+          )}</div>` +
+          `<div style="grid-column:1/-1"><label>Observações da proposta</label><textarea data-p="of.obs" style="min-height:70px">${esc(
+            CFG.of.obs
+          )}</textarea></div>`;
+        let h =
+          "<thead><tr><th>Atividade e regime</th>" +
+          TIERS.map((t) => `<th>${t.n}</th>`).join("") +
+          "</tr></thead><tbody>";
+        for (const a in ATIV)
+          for (const r in REG)
+            h += `<tr><td>${ATIV[a]} · ${REG[r]}</td>${[0, 1, 2]
+              .map(
+                (i) =>
+                  `<td>${inp(`base.${a}.${r}.${i}`, CFG.base[a][r][i])}</td>`
+              )
+              .join("")}</tr>`;
+        $("fBase").innerHTML = h + "</tbody>";
+        $("fPar").innerHTML =
+          "<thead><tr><th>Item</th>" +
+          TIERS.map((t) => `<th>${t.n}</th>`).join("") +
+          "</tr></thead><tbody>" +
+          [
+            ["vida", "Valor por colaborador"],
+            ["mov", "Valor por admissão ou rescisão"],
+            ["franquia", "Franquia de notas por mês"],
+            ["nota", "Valor por nota acima da franquia"],
+          ]
+            .map(
+              ([k, l]) =>
+                `<tr><td>${l}</td>${[0, 1, 2]
+                  .map((i) => `<td>${inp(k + "." + i, CFG[k][i])}</td>`)
+                  .join("")}</tr>`
+            )
+            .join("") +
+          "</tbody>";
+        $("fFx").innerHTML =
+          "<thead><tr><th>Faturamento até (R$)</th><th>Adicional (R$)</th></tr></thead><tbody>" +
+          CFG.faixas
+            .map(
+              (f, i) =>
+                `<tr><td>${inp(`faixas.${i}.ate`, f.ate)}</td><td>${inp(
+                  `faixas.${i}.add`,
+                  f.add
+                )}</td></tr>`
+            )
+            .join("") +
+          "</tbody>";
+        $("fCtr").value = CFG.ctr;
+      }
+      function lerCfg() {
+        const n = JSON.parse(JSON.stringify(CFG));
+        document.querySelectorAll("#v-cfg [data-p]").forEach((e) => {
+          const v =
+            e.type === "number"
+              ? e.value === ""
+                ? null
+                : Number(e.value)
+              : e.value;
+          setP(n, e.dataset.p, v);
+        });
+        n.ctr = $("fCtr").value;
+        CFG = n;
+      }
+      $("salvar").onclick = () => {
+        lerCfg();
+        render();
+        try {
+          localStorage.setItem(KEY, JSON.stringify(CFG));
+          $("cmsg").textContent = "Salvo neste navegador.";
+        } catch (e) {
+          $("cmsg").textContent =
+            "O navegador não permitiu salvar. Use Exportar JSON para guardar uma cópia.";
+        }
+      };
+      $("exp").onclick = () => {
+        lerCfg();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([JSON.stringify(CFG, null, 1)], { type: "application/json" })
+        );
+        a.download = "precos-contabilidade-progresso.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        $("cmsg").textContent =
+          "Se o download não iniciar, abra a página em uma aba própria.";
+      };
+      $("imp").onclick = () => $("file").click();
+      $("file").onchange = (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            CFG = Object.assign(
+              JSON.parse(JSON.stringify(PADRAO)),
+              JSON.parse(r.result)
+            );
+            buildCfg();
+            render();
+            $("cmsg").textContent = "Importado. Clique em Salvar para manter.";
+          } catch (x) {
+            $("cmsg").textContent = "Arquivo inválido.";
+          }
+        };
+        r.readAsText(f);
+      };
+      $("rest").onclick = () => {
+        CFG = JSON.parse(JSON.stringify(PADRAO));
+        buildCfg();
+        render();
+        $("cmsg").textContent =
+          "Modelo restaurado. Clique em Salvar para manter.";
+      };
+      /* abas */
+      function tab(t) {
+        ["prop", "ctr", "cfg"].forEach((k) => {
+          $("v-" + k).hidden = k !== t;
+        });
+        document
+          .querySelectorAll(".tabs button")
+          .forEach((b) => b.setAttribute("aria-selected", b.dataset.t === t));
+        if (t === "ctr") prevCtr();
+      }
+      document
+        .querySelectorAll(".tabs button")
+        .forEach((b) => (b.onclick = () => tab(b.dataset.t)));
+      [
+        "cliente",
+        "ativ",
+        "reg",
+        "fat",
+        "vidas",
+        "notas",
+        "adm",
+        "resc",
+      ].forEach((id) => ($(id).oninput = render));
+      buildCfg();
+      render();
+    </script>
+  </body>
+</html>
